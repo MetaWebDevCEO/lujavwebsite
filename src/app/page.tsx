@@ -29,7 +29,10 @@ export default function Home() {
           <div className="mt-6 flex w-full flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row">
             <Link
               href="/servicios"
-              className={cn(buttonVariants(), "h-12 w-full justify-center px-5 sm:h-11 sm:w-auto")}
+              className={cn(
+                buttonVariants(),
+                "h-12 w-full justify-center bg-red-600 px-5 text-white hover:bg-red-700 sm:h-11 sm:w-auto",
+              )}
             >
               Ver servicios
             </Link>

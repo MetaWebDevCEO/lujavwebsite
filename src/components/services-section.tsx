@@ -1,15 +1,27 @@
 "use client"
 
 import { useRef } from "react"
+import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
 import { cn } from "cn"
 
-const services = [
+import { buttonVariants } from "@/components/ui/button"
+
+type Service = {
+  title: string
+  description: string
+  image?: string
+  imageAlt?: string
+}
+
+const services: Service[] = [
   {
     title: "Carga sobredimensionada",
     description:
       "Traslado de piezas que superan medida o peso estándar, con ruta planeada.",
+    image: "/sobredimensioda.jpeg",
+    imageAlt:
+      "Tractocamión de Transportes Lujav trasladando una pieza sobredimensionada",
   },
   {
     title: "Equipo industrial y maquinaria",
@@ -57,6 +69,7 @@ export function ServicesSection() {
 
   const onPointerDown = (event: React.PointerEvent<HTMLUListElement>) => {
     if (event.pointerType !== "mouse" || event.button !== 0) return
+    if ((event.target as HTMLElement).closest("a")) return
     const el = scroller.current
     if (!el) return
     drag.current = {
@@ -96,23 +109,14 @@ export function ServicesSection() {
       aria-roledescription="carrusel"
       className="overflow-x-clip border-t border-neutral-200 bg-white"
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pt-12 sm:flex-row sm:items-end sm:justify-between sm:px-6 sm:pt-20 lg:px-8">
-        <div>
-          <p className="text-sm font-medium tracking-wide text-red-600">Servicios</p>
-          <h2
-            id="services-heading"
-            className="mt-3 max-w-xl text-balance text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl"
-          >
-            Lo que movemos
-          </h2>
-        </div>
-        <Link
-          href="/servicios"
-          className="inline-flex w-fit items-center gap-1 text-sm font-medium text-neutral-950"
+      <div className="mx-auto w-full max-w-6xl px-4 pt-12 sm:px-6 sm:pt-20 lg:px-8">
+        <p className="text-sm font-medium tracking-wide text-red-600">Servicios</p>
+        <h2
+          id="services-heading"
+          className="mt-3 max-w-xl text-balance text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl"
         >
-          Ver servicios
-          <ArrowRight className="size-3.5" />
-        </Link>
+          Lo que movemos
+        </h2>
       </div>
 
       <div className="@container relative mt-8 pb-12 sm:mt-10 sm:pb-20">
@@ -134,17 +138,44 @@ export function ServicesSection() {
               key={service.title}
               className="relative flex h-[26rem] w-[calc(100cqw-var(--inset)-var(--peek))] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-[1.75rem] bg-neutral-950 p-6 text-white sm:h-[32rem] sm:p-8"
             >
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_80%_0%,rgba(255,255,255,0.16),transparent_55%)]" />
-              <div className="relative">
-                <span className="text-sm font-medium tabular-nums text-white/60">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 max-w-md text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-                  {service.title}
-                </h3>
-                <p className="mt-3 max-w-sm text-sm leading-6 text-white/70 sm:text-base sm:leading-7">
-                  {service.description}
-                </p>
+              {service.image ? (
+                <Image
+                  src={service.image}
+                  alt={service.imageAlt}
+                  fill
+                  sizes="(min-width: 1024px) 72rem, 100vw"
+                  className="object-cover object-[center_42%]"
+                />
+              ) : null}
+              <div
+                className={cn(
+                  "pointer-events-none absolute inset-0",
+                  service.image
+                    ? "bg-gradient-to-t from-black/80 via-black/25 to-black/10"
+                    : "bg-[radial-gradient(120%_80%_at_80%_0%,rgba(255,255,255,0.16),transparent_55%)]",
+                )}
+              />
+              <div className="relative flex items-end justify-between gap-6">
+                <div className="min-w-0">
+                  <span className="text-sm font-medium tabular-nums text-white/60">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-3 max-w-md text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+                    {service.title}
+                  </h3>
+                  <p className="mt-3 max-w-sm text-sm leading-6 text-white/70 sm:text-base sm:leading-7">
+                    {service.description}
+                  </p>
+                </div>
+                <Link
+                  href="/servicios"
+                  className={cn(
+                    buttonVariants(),
+                    "h-11 shrink-0 bg-red-600 px-5 text-white hover:bg-red-700",
+                  )}
+                >
+                  Ver servicios
+                </Link>
               </div>
             </li>
           ))}
