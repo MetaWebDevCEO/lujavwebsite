@@ -141,7 +141,7 @@ export function ServicesSection() {
               {service.image ? (
                 <Image
                   src={service.image}
-                  alt={service.imageAlt}
+                  alt={service.imageAlt ?? service.title}
                   fill
                   sizes="(min-width: 1024px) 72rem, 100vw"
                   className="object-cover object-[center_42%]"
