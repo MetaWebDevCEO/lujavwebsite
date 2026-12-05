@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { cn } from "cn"
 
+import { ServicesSection } from "@/components/services-section"
 import { buttonVariants } from "@/components/ui/button"
 
 export default function Home() {
@@ -44,6 +45,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <ServicesSection />
     </main>
   )
 }
