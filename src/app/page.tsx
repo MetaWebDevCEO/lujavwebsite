@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { cn } from "cn"
 
+import { ScrollReveal } from "@/components/scroll-reveal"
 import { ServicesSection } from "@/components/services-section"
 import { buttonVariants } from "@/components/ui/button"
 
@@ -18,7 +19,7 @@ export default function Home() {
           className="object-cover max-sm:object-[42%_center] sm:object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/25" />
-        <div className="relative mx-auto flex h-full w-full max-w-6xl flex-col justify-end px-4 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[6rem] sm:px-6 sm:pb-16 sm:pt-[6.5rem] lg:px-8">
+        <ScrollReveal className="relative mx-auto flex h-full w-full max-w-6xl flex-col justify-end px-4 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[6rem] sm:px-6 sm:pb-16 sm:pt-[6.5rem] lg:px-8">
           <h1 className="max-w-2xl text-balance text-3xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
             Carga pesada, a tiempo y en todo México.
           </h1>
@@ -46,7 +47,7 @@ export default function Home() {
               Contacto
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
       <ServicesSection />
     </main>

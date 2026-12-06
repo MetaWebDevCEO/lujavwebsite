@@ -5,6 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { cn } from "cn"
 
+import { ScrollReveal } from "@/components/scroll-reveal"
 import { buttonVariants } from "@/components/ui/button"
 
 type Service = {
@@ -12,6 +13,7 @@ type Service = {
   description: string
   image?: string
   imageAlt?: string
+  imagePosition?: string
 }
 
 const services: Service[] = [
@@ -27,16 +29,28 @@ const services: Service[] = [
     title: "Equipo industrial y maquinaria",
     description:
       "Planta, equipos y maquinaria pesada, del origen al sitio de obra.",
+    image: "/dimensionada.jpg",
+    imageAlt:
+      "Tractocamión de Transportes Lujav transportando maquinaria industrial",
+    imagePosition: "object-center",
   },
   {
     title: "Contenedores",
     description:
       "Arrastre entre puerto, patio y planta, con seguimiento de la carga.",
+    image: "/im2.jpg",
+    imageAlt:
+      "Tractocamión de Transportes Lujav con un contenedor sobre la plataforma",
+    imagePosition: "object-[center_58%]",
   },
   {
     title: "México, EE.UU. y Centroamérica",
     description:
       "Cobertura nacional y servicio hacia Estados Unidos y Centroamérica.",
+    image: "/img.jpg",
+    imageAlt:
+      "Plataformas de Transportes Lujav listas para una ruta de carga pesada",
+    imagePosition: "object-[center_55%]",
   },
 ]
 
@@ -44,19 +58,20 @@ export function ServicesGrid() {
   return (
     <ul className="grid gap-4 sm:grid-cols-2">
       {services.map((service, index) => (
-        <li
-          key={service.title}
-          className="flex flex-col rounded-xl bg-neutral-50 p-5 ring-1 ring-neutral-200 sm:p-6"
-        >
-          <span className="text-sm font-medium tabular-nums text-red-600">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <h3 className="mt-8 text-lg font-semibold tracking-tight text-neutral-950">
-            {service.title}
-          </h3>
-          <p className="mt-2 text-sm leading-6 text-neutral-600">
-            {service.description}
-          </p>
+        <li key={service.title} className="h-full">
+          <ScrollReveal delay={index * 0.08} className="h-full">
+            <div className="flex h-full flex-col rounded-xl bg-neutral-50 p-5 ring-1 ring-neutral-200 sm:p-6">
+              <span className="text-sm font-medium tabular-nums text-red-600">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-8 text-lg font-semibold tracking-tight text-neutral-950">
+                {service.title}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-neutral-600">
+                {service.description}
+              </p>
+            </div>
+          </ScrollReveal>
         </li>
       ))}
     </ul>
@@ -109,7 +124,8 @@ export function ServicesSection() {
       aria-roledescription="carrusel"
       className="overflow-x-clip border-t border-neutral-200 bg-white"
     >
-      <div className="mx-auto w-full max-w-6xl px-4 pt-12 sm:px-6 sm:pt-20 lg:px-8">
+      <ScrollReveal>
+        <div className="mx-auto w-full max-w-6xl px-4 pt-12 sm:px-6 sm:pt-20 lg:px-8">
         <p className="text-sm font-medium tracking-wide text-red-600">Servicios</p>
         <h2
           id="services-heading"
@@ -117,9 +133,10 @@ export function ServicesSection() {
         >
           Lo que movemos
         </h2>
-      </div>
+        </div>
+      </ScrollReveal>
 
-      <div className="@container relative mt-8 pb-12 sm:mt-10 sm:pb-20">
+      <ScrollReveal delay={0.08} className="@container relative mt-8 pb-12 sm:mt-10 sm:pb-20">
         <ul
           ref={scroller}
           className={cn(
@@ -144,7 +161,7 @@ export function ServicesSection() {
                   alt={service.imageAlt ?? service.title}
                   fill
                   sizes="(min-width: 1024px) 72rem, 100vw"
-                  className="object-cover object-[center_42%]"
+                  className={cn("object-cover", service.imagePosition ?? "object-[center_42%]")}
                 />
               ) : null}
               <div
@@ -180,7 +197,7 @@ export function ServicesSection() {
             </li>
           ))}
         </ul>
-      </div>
+      </ScrollReveal>
     </section>
   )
 }
